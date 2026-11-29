@@ -1,4 +1,5 @@
-import type { DossierContent, Language } from '../types/dossier';
+import type { DossierContent, Language } from "../types/dossier";
+import { projectsData } from "./projects";
 export const dossierContent: Record<Language, DossierContent> = {
   es: {
     hero: {
@@ -86,6 +87,7 @@ export const dossierContent: Record<Language, DossierContent> = {
         },
       ],
     },
+    caseStudies: projectsData.es,
   },
   en: {
     hero: {
@@ -173,5 +175,6 @@ export const dossierContent: Record<Language, DossierContent> = {
         },
       ],
     },
+    caseStudies: projectsData.en,
   },
 };
