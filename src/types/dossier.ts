@@ -35,7 +35,39 @@ export interface HeroSectionData {
   contacts: ContactLink[];
 }
 
+export interface ProjectActionLink {
+  label: string;
+  href: string;
+  type: "live" | "repo" | "architecture";
+}
+
+export interface ProjectCaseStudy {
+  id: string;
+  code: string;
+  status: "shipped" | "live-mvp" | "building" | "blueprint";
+  statusLabel: string;
+  title: string;
+  roleContext: string;
+  problem: string;
+  solution: string;
+  architectureFlow?: string[];
+  highlights: string[];
+  stack: string[];
+  links: ProjectActionLink[];
+}
+
+export interface CaseStudiesSectionData {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  architectureLabel: string;
+  problemLabel: string;
+  solutionLabel: string;
+  projects: ProjectCaseStudy[];
+}
+
 export interface DossierContent {
   hero: HeroSectionData;
   howIWork: HowIWorkSectionData;
+  caseStudies: CaseStudiesSectionData;
 }

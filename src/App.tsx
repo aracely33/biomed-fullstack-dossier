@@ -3,6 +3,7 @@ import { dossierContent } from "./data/dossierContent";
 import { HowIWork } from "./components/sections/HowIWork";
 import { HeroContact } from "./components/sections/HeroContact";
 import type { Language } from "./types/dossier";
+import { CaseStudies } from "./components/sections/CaseStudies";
 
 function App() {
   const [lang, setLang] = useState<Language>("es");
@@ -28,6 +29,7 @@ function App() {
 
       <main>
         <HeroContact data={content.hero} />
+        <CaseStudies data={content.caseStudies} />
         <HowIWork data={content.howIWork} />
       </main>
     </div>
