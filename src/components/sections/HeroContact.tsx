@@ -1,17 +1,16 @@
-import {
-  ArrowDownRight,
-  Activity
-} from 'lucide-react';
-import {ContactCard} from '../ui/ContactCard';
-import { GithubIcon } from '../ui/BrandIcons';
-import type { HeroSectionData } from '../../types/dossier';
+import { ArrowDownRight, Activity, Play } from "lucide-react";
+import { useState } from "react";
+import { ContactCard } from "../ui/ContactCard";
+import { IntroVideoModal } from "../ui/IntroVideoModal";
+import { GithubIcon } from "../ui/BrandIcons";
+import type { HeroSectionData } from "../../types/dossier";
 
 interface HeroContactProps {
   data: HeroSectionData;
 }
 
 export function HeroContact({ data }: HeroContactProps) {
-
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   return (
     <section
       id="hero"
@@ -49,6 +48,15 @@ export function HeroContact({ data }: HeroContactProps) {
                 <ArrowDownRight className="h-4 w-4" />
               </a>
 
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg border border-teal-300 bg-teal-50/60 px-4 py-2.5 text-sm font-semibold text-teal-800 shadow-2xs transition hover:border-teal-400 hover:bg-teal-100/70"
+              >
+                <Play className="h-4 w-4 fill-teal-700 text-teal-700" />
+                <span>{data.introVideo.buttonLabel}</span>
+              </button>
+
               <a
                 href="https://github.com"
                 target="_blank"
@@ -71,6 +79,11 @@ export function HeroContact({ data }: HeroContactProps) {
           </div>
         </div>
       </div>
+      <IntroVideoModal
+        isOpen={isVideoOpen}
+        onClose={() => setIsVideoOpen(false)}
+        config={data.introVideo}
+      />
     </section>
   );
 }
