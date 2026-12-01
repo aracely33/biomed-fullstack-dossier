@@ -39,6 +39,15 @@ export const dossierContent: Record<Language, DossierContent> = {
           value: "México (Remoto — Zona Horaria US)",
         },
       ],
+      introVideo: {
+        buttonLabel: "Ver Pitch (1m 40s)",
+        modalTitle: "Presentación Técnica · Aracely Cruz",
+        modalSubtitle:
+          "Ingeniería Biomédica + Desarrollo Full Stack & HL7 FHIR R4",
+        durationBadge: "01:40 min",
+        embedUrl: "https://youtube.com",
+        isPlaceholder: false,
+      },
     },
     howIWork: {
       eyebrow: "02 // METODOLOGÍA DE INGENIERÍA",
@@ -127,6 +136,16 @@ export const dossierContent: Record<Language, DossierContent> = {
           value: "Mexico (Remote — US Timezone Overlap)",
         },
       ],
+      introVideo: {
+        buttonLabel: "Watch Intro (60s)",
+        modalTitle: "Technical Intro · Aracely Cruz",
+        modalSubtitle: "Biomedical Engineering + Full Stack & HL7 FHIR R4",
+        durationBadge: "01:00 min",
+        embedUrl: "",
+        isPlaceholder: false,
+        placeholderNote:
+          "Intro video currently being recorded. This modal will stream my 60-second walkthrough on HealthTech architecture.",
+      },
     },
     howIWork: {
       eyebrow: "02 // ENGINEERING WORKFLOW",

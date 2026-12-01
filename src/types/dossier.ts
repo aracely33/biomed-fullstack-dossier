@@ -23,6 +23,17 @@ export interface HowIWorkSectionData {
   pillars: WorkPillar[];
 }
 
+
+export interface IntroVideoConfig {
+  buttonLabel: string;
+  modalTitle: string;
+  modalSubtitle: string;
+  durationBadge: string;
+  embedUrl: string;
+  isPlaceholder?: boolean;
+  placeholderNote?: string;
+}
+
 export interface HeroSectionData {
   statusBadge: string;
   name: string;
@@ -33,6 +44,7 @@ export interface HeroSectionData {
   copiedFeedback: string;
   copyTooltip: string;
   contacts: ContactLink[];
+  introVideo: IntroVideoConfig;
 }
 
 export interface ProjectActionLink {
