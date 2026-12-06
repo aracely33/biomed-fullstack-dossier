@@ -130,9 +130,11 @@ function ProjectLinkButton({ link }: { link: ProjectActionLink }) {
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
+      data-ph-capture-attribute-link-type={link.type}
+      data-ph-capture-attribute-link-label={link.label}
       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-teal-400 hover:text-teal-700"
     >
-      {link.type === 'repo' ? (
+      {link.type === "repo" ? (
         <GithubIcon className="h-3.5 w-3.5" />
       ) : (
         <ArrowUpRight className="h-3.5 w-3.5 text-teal-600" />
