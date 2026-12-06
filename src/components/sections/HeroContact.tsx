@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ContactCard } from "../ui/ContactCard";
 import { IntroVideoModal } from "../ui/IntroVideoModal";
 import { GithubIcon } from "../ui/BrandIcons";
+import { trackEvent } from "../../lib/analytics";
 import type { HeroSectionData } from "../../types/dossier";
 
 interface HeroContactProps {
@@ -42,6 +43,7 @@ export function HeroContact({ data }: HeroContactProps) {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#case-study-fhir"
+                data-ph-capture-attribute-cta="explore-case-studies"
                 className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
               >
                 <span>{data.primaryCta}</span>
@@ -50,7 +52,11 @@ export function HeroContact({ data }: HeroContactProps) {
 
               <button
                 type="button"
-                onClick={() => setIsVideoOpen(true)}
+                onClick={() => {
+                  setIsVideoOpen(true);
+                  trackEvent("dossier_video_opened", { source: "hero_cta" });
+                }}
+                data-ph-capture-attribute-cta="watch-intro-video"
                 className="inline-flex items-center gap-2 rounded-lg border border-teal-300 bg-teal-50/60 px-4 py-2.5 text-sm font-semibold text-teal-800 shadow-2xs transition hover:border-teal-400 hover:bg-teal-100/70"
               >
                 <Play className="h-4 w-4 fill-teal-700 text-teal-700" />
@@ -59,6 +65,7 @@ export function HeroContact({ data }: HeroContactProps) {
 
               <a
                 href="https://github.com"
+                data-ph-capture-attribute-cta="hero-github-profile"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 hover:text-slate-900"

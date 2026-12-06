@@ -3,6 +3,7 @@ import { dossierContent } from "./data/dossierContent";
 import { HowIWork } from "./components/sections/HowIWork";
 import { HeroContact } from "./components/sections/HeroContact";
 import type { Language } from "./types/dossier";
+import { trackEvent } from "./lib/analytics";
 import { CaseStudies } from "./components/sections/CaseStudies";
 
 function App() {
@@ -19,7 +20,14 @@ function App() {
           </span>
           <button
             type="button"
-            onClick={() => setLang((prev) => (prev === "es" ? "en" : "es"))}
+            onClick={() => {
+              const nextLang = lang === "es" ? "en" : "es";
+              setLang(nextLang);
+              trackEvent("dossier_language_switched", {
+                to_language: nextLang,
+              });
+            }}
+            data-ph-capture-attribute-action="toggle-language"
             className="rounded-md border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
           >
             {lang === "es" ? "EN" : "ES"}

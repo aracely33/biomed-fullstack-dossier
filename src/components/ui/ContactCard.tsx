@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Mail, MapPin, Copy, Check, ExternalLink } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import type { ContactLink } from '../../types/dossier';
+import { trackEvent } from "../../lib/analytics";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import type { ContactLink } from "../../types/dossier";
 
 interface ContactCardProps {
   contacts: ContactLink[];
@@ -9,20 +10,25 @@ interface ContactCardProps {
   copyTooltip: string;
 }
 
-const CONTACT_ICONS: Record<ContactLink['id'], ReactNode> = {
+const CONTACT_ICONS: Record<ContactLink["id"], ReactNode> = {
   email: <Mail className="h-4 w-4 text-teal-600 shrink-0" />,
   github: <GithubIcon className="h-4 w-4 text-slate-700 shrink-0" />,
   linkedin: <LinkedinIcon className="h-4 w-4 text-sky-700 shrink-0" />,
   location: <MapPin className="h-4 w-4 text-emerald-600 shrink-0" />,
 };
 
-export function ContactCard({ contacts, copiedFeedback, copyTooltip }: ContactCardProps) {
+export function ContactCard({
+  contacts,
+  copiedFeedback,
+  copyTooltip,
+}: ContactCardProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopy = async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedId(id);
+      trackEvent("dossier_email_copied", { contact_id: id });
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
       // Fallback silencioso
@@ -62,8 +68,14 @@ interface ContactRowProps {
   onCopy: (id: string, text: string) => void;
 }
 
-function ContactRow({ item, isCopied, copiedFeedback, copyTooltip, onCopy }: ContactRowProps) {
-  const isExternal = Boolean(item.href && item.id !== 'email');
+function ContactRow({
+  item,
+  isCopied,
+  copiedFeedback,
+  copyTooltip,
+  onCopy,
+}: ContactRowProps) {
+  const isExternal = Boolean(item.href && item.id !== "email");
 
   return (
     <li className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 transition hover:border-slate-200 hover:bg-slate-50">
@@ -76,14 +88,18 @@ function ContactRow({ item, isCopied, copiedFeedback, copyTooltip, onCopy }: Con
           {item.href ? (
             <a
               href={item.href}
-              target={isExternal ? '_blank' : undefined}
-              rel={isExternal ? 'noopener noreferrer' : undefined}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              data-ph-capture-attribute-contact-type={item.id}
+              data-ph-capture-attribute-section="hero-contact-card"
               className="block truncate text-sm font-medium text-slate-800 hover:text-teal-700"
             >
               {item.value}
             </a>
           ) : (
-            <p className="truncate text-sm font-medium text-slate-800">{item.value}</p>
+            <p className="truncate text-sm font-medium text-slate-800">
+              {item.value}
+            </p>
           )}
         </div>
       </div>
@@ -112,6 +128,8 @@ function ContactRow({ item, isCopied, copiedFeedback, copyTooltip, onCopy }: Con
           target="_blank"
           rel="noopener noreferrer"
           aria-label={item.label}
+          data-ph-capture-attribute-contact-type={item.id}
+          data-ph-capture-attribute-section="hero-contact-card"
           className="shrink-0 rounded-md p-1.5 text-slate-400 transition hover:bg-white hover:text-slate-700"
         >
           <ExternalLink className="h-3.5 w-3.5" />
